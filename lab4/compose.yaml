@@ -1,0 +1,31 @@
+name: sdlc-lab4-dvwa
+services:
+  dvwa:
+    image: ghcr.io/digininja/dvwa@sha256:ed35515e9111801e6e386a6fbb11165508cc7f72e0cb8da4dbb3df70182986c6
+    environment:
+      DB_SERVER: db
+      DB_PASSWORD: ${DVWA_DB_PASSWORD:?Run setup-labs.ps1 first}
+      DEFAULT_SECURITY_LEVEL: low
+    ports: ["127.0.0.1:4280:80"]
+    networks: [dvwa, frontend]
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mariadb@sha256:7f22313fc130a377a44999965bcb0a08dd5b21e8502824c1b864f792f9bc66ab
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DVWA_ROOT_PASSWORD:?Run setup-labs.ps1 first}
+      MARIADB_DATABASE: dvwa
+      MARIADB_USER: dvwa
+      MARIADB_PASSWORD: ${DVWA_DB_PASSWORD}
+    volumes: ["../.state/dvwa:/var/lib/mysql"]
+    networks: [dvwa]
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+networks:
+  frontend: {}
+  dvwa:
+    internal: true

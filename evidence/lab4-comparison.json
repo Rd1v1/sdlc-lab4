@@ -1,0 +1,47 @@
+{
+  "dvwa": {
+    "attempts": [
+      {
+        "status": 200,
+        "success": false
+      },
+      {
+        "status": 200,
+        "success": false
+      },
+      {
+        "status": 200,
+        "success": false
+      },
+      {
+        "status": 200,
+        "success": true
+      }
+    ],
+    "found": true,
+    "blocked": false
+  },
+  "protected": {
+    "attempts": [
+      {
+        "status": 401,
+        "success": false
+      },
+      {
+        "status": 401,
+        "success": false
+      },
+      {
+        "status": 401,
+        "success": false
+      },
+      {
+        "status": 429,
+        "success": false
+      }
+    ],
+    "found": false,
+    "blocked": true
+  },
+  "comparison_verified": true
+}
