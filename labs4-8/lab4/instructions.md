@@ -14,9 +14,24 @@ docker run --detach --name dvwa --publish 127.0.0.1:19004:80 vulnerables/web-dvw
 
 При первом запуске нового контейнера откройте [страницу настройки базы](http://127.0.0.1:19004/setup.php) и нажмите **Create / Reset Database**. Затем войдите в DVWA с учебной учётной записью `admin` и паролем `password`. [Документация образа](https://hub.docker.com/r/vulnerables/web-dvwa)
 
-## Статус переборщика
+## Переборщик для DVWA
 
-Переборщик паролей для DVWA в репозитории отсутствует. Пункт 1 задания остаётся открытым. Проверку защиты можно воспроизвести тестами собственного сервиса из раздела ниже.
+[brute_force.py](brute_force.py) перебирает пароли формы Bruteforce на локальном DVWA. На уровне High скрипт получает одноразовый `user_token` перед каждой попыткой. Словарь `rockyou.txt` кладётся рядом со скриптом и не коммитится. Реальный `PHPSESSID` задаётся переменной окружения `DVWA_PHPSESSID`; в файле остаётся заглушка.
+
+```powershell
+cd labs4-8/lab4
+..\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:DVWA_PHPSESSID = 'значение_из_DevTools'
+..\.venv\Scripts\python.exe brute_force.py
+```
+
+Проверку защиты тем же переборщиком можно выполнить против сервиса из задачи 3 после его запуска:
+
+```powershell
+..\.venv\Scripts\python.exe brute_force.py --url http://127.0.0.1:8044/vulnerabilities/brute/ --username student --no-cookies --max-attempts 6
+```
+
+После пяти неверных попыток сервис вернёт `429`, и скрипт напечатает «Пароль не найден». Подробности и таблица CWE — в [отчёте лабораторной](README.md#задача-3-защищённая-система-авторизации).
 
 ## Запуск защищённого сервиса
 

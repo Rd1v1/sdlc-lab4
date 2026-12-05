@@ -43,3 +43,17 @@ class AuthenticationTests(unittest.TestCase):
         self.now += WINDOW_SECONDS
         self.assertEqual(self.submit(self.password, token).status_code, 403)
         self.assertEqual(self.client.get(LOGIN_PATH, query_string={"Login": "Login"}).status_code, 400)
+
+    def test_invalid_token_and_uniform_error(self):
+        self.assertEqual(self.submit(self.password, "invalid-token").status_code, 403)
+
+        wrong_password = self.submit("incorrect", self.token(), "student")
+        unknown_user = self.submit("incorrect", self.token(), "unknown")
+        self.assertEqual(wrong_password.status_code, 401)
+        self.assertEqual(unknown_user.status_code, 401)
+        self.assertEqual(wrong_password.json, unknown_user.json)
+
+    def test_login_php_alias(self):
+        response = self.client.get("/login.php")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("user_token", response.json)

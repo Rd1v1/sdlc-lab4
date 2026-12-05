@@ -41,6 +41,9 @@ def create_app(database, username, password, clock=time.time):
         response.headers["Referrer-Policy"] = "no-referrer"
         return response
 
+    # /login.php — имя из формулировки задания; /vulnerabilities/brute/ —
+    # путь DVWA, с которым совместим переборщик из задачи 1.
+    @app.get("/login.php")
     @app.get(LOGIN_PATH)
     def authenticate():
         args = request.args
