@@ -20,7 +20,7 @@ docker run --detach --name dvwa --publish 127.0.0.1:19004:80 vulnerables/web-dvw
 
 ```powershell
 cd labs4-8/lab4
-..\.venv\Scripts\python.exe -m pip install -r requirements.txt
+..\.venv\Scripts\python.exe -m pip install -r ../requirements.txt
 $env:DVWA_PHPSESSID = 'значение_из_DevTools'
 ..\.venv\Scripts\python.exe brute_force.py
 ```
@@ -72,7 +72,7 @@ curl.exe --get $loginUrl `
 | Следующая попытка после пяти ошибок в пределах окна | HTTP `429` и заголовок `Retry-After`, даже если данные верны |
 | Верные данные с новым токеном после истечения окна | HTTP `200` |
 
-Запустите [три теста защиты](test_main.py) в отдельном контейнере с отключённой сетью. Тесты используют тестовый клиент Flask, временную базу и управляемое время. Они проверяют ответы сервиса с заранее заданными данными.
+Запустите [пять тестов защиты](test_main.py) в отдельном контейнере с отключённой сетью. Тесты используют тестовый клиент Flask, временную базу и управляемое время. Они проверяют ответы сервиса с заранее заданными данными.
 
 ```powershell
 docker build --target test -t sdlc-lab4-test:local -f labs4-8/lab4/Dockerfile labs4-8

@@ -28,7 +28,7 @@ GET на `http://127.0.0.1:8044/vulnerabilities/brute/` без параметр�
 
 ```powershell
 cd labs4-8/lab4
-..\.venv\Scripts\python.exe -m pip install -r requirements.txt
+..\.venv\Scripts\python.exe -m pip install -r ../requirements.txt
 ..\.venv\Scripts\python.exe -m py_compile brute_force.py
 $env:DVWA_PHPSESSID = 'значение_из_DevTools'
 ..\.venv\Scripts\python.exe brute_force.py
@@ -60,7 +60,7 @@ tar -xzf rockyou.txt.tar.gz
 
 ```powershell
 cd labs4-8/lab4
-..\.venv\Scripts\python.exe -m pip install -r requirements.txt
+..\.venv\Scripts\python.exe -m pip install -r ../requirements.txt
 ..\.venv\Scripts\python.exe -B -m unittest -v
 ```
 
