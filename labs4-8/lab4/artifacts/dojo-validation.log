@@ -1,0 +1,35 @@
+Host: dojo-VirtualBox
+PRETTY_NAME="Ubuntu 18.04.4 LTS"
+VM default routes (should be empty):
+runtime/python-3.13.18.tar.gz: OK
+Python 3.13.18
+Looking in links: wheelhouse
+Processing ./wheelhouse/flask-3.1.3-py3-none-any.whl (from -r requirements.txt (line 1))
+Processing ./wheelhouse/blinker-1.9.0-py3-none-any.whl (from Flask==3.1.3->-r requirements.txt (line 1))
+Processing ./wheelhouse/click-8.5.1-py3-none-any.whl (from Flask==3.1.3->-r requirements.txt (line 1))
+Processing ./wheelhouse/itsdangerous-2.2.0-py3-none-any.whl (from Flask==3.1.3->-r requirements.txt (line 1))
+Processing ./wheelhouse/jinja2-3.1.6-py3-none-any.whl (from Flask==3.1.3->-r requirements.txt (line 1))
+Processing ./wheelhouse/markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from Flask==3.1.3->-r requirements.txt (line 1))
+Processing ./wheelhouse/werkzeug-3.1.9-py3-none-any.whl (from Flask==3.1.3->-r requirements.txt (line 1))
+Installing collected packages: markupsafe, itsdangerous, click, blinker, werkzeug, jinja2, Flask
+
+Successfully installed Flask-3.1.3 blinker-1.9.0 click-8.5.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 werkzeug-3.1.9
+No broken requirements found.
+Flask 3.1.3
+No syntax errors detected in review/dvwa-brute-cwe.php
+CWE in the reviewed file:CWE-209 CWE-307 CWE-598 CWE-79 CWE-89 CWE-916 
+DVWA file in the VM, checked on disk:
+/var/www/dvwa/login.php
+SHA-256 of the verified project files:
+bbf14407fd32610cae02b254e186c9346fe0ae978bbaf5c10f29007a9a83a1e0  main.py
+87e2d0fb6a445deed6d29daa89ed41d93ae5bd243ab0c57091b208656427a7e1  test_main.py
+cf1fb0eb72bce7c60f5fe2e48f1507d78f63d0282ed944474e6dd372d4fbadc5  review/dvwa-brute-cwe.php
+test_expired_token_and_invalid_request (test_main.AuthenticationTests.test_expired_token_and_invalid_request) ... ok
+test_success_and_token_replay (test_main.AuthenticationTests.test_success_and_token_replay) ... ok
+test_wrong_credentials_and_rate_limit (test_main.AuthenticationTests.test_wrong_credentials_and_rate_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 5.489s
+
+OK
+HTTP on guest loopback: token issued, fixture login returned 200, Cache-Control: no-store

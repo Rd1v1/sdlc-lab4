@@ -1,0 +1,70 @@
+{
+  "image": "docker.io/vulnerables/web-dvwa@sha256:dae203fe11646a86937bf04db0079adef295f426da68a92b40e3b181f337daa7",
+  "analysis": "Static source indicators only. The application was not started.",
+  "files": [
+    {
+      "path": "var/www/html/vulnerabilities/brute/source/high.php",
+      "layer": "sha256:6cff5f35147f076e65e30cbf1197b15039b5edecb034d80ceae51fe2ff10951d",
+      "sha256": "1aeb9907157b2722749ee49b896eb0db98cdbdd07a9cdcf4252f8a286f486b2d",
+      "indicators": {
+        "reads_password_from_query": true,
+        "hashes_password_with_md5": true,
+        "interpolates_credentials_into_select": true,
+        "escapes_sql_strings": true,
+        "binds_parameters_in_query": false,
+        "checks_request_token": true,
+        "uses_failed_attempt_counter": false,
+        "mentions_lockout_interval": false,
+        "delays_response": true
+      }
+    },
+    {
+      "path": "var/www/html/vulnerabilities/brute/source/impossible.php",
+      "layer": "sha256:6cff5f35147f076e65e30cbf1197b15039b5edecb034d80ceae51fe2ff10951d",
+      "sha256": "6ccca6135bb89af958b4f227b7344242b4175971509d2aeac3142ad2b0aa71e3",
+      "indicators": {
+        "reads_password_from_query": false,
+        "hashes_password_with_md5": true,
+        "interpolates_credentials_into_select": false,
+        "escapes_sql_strings": true,
+        "binds_parameters_in_query": true,
+        "checks_request_token": true,
+        "uses_failed_attempt_counter": true,
+        "mentions_lockout_interval": true,
+        "delays_response": true
+      }
+    },
+    {
+      "path": "var/www/html/vulnerabilities/brute/source/low.php",
+      "layer": "sha256:6cff5f35147f076e65e30cbf1197b15039b5edecb034d80ceae51fe2ff10951d",
+      "sha256": "304781c4f17bdccbf85f834e29fa42ee9e0aa44658b2a261c3b32ce178713be9",
+      "indicators": {
+        "reads_password_from_query": true,
+        "hashes_password_with_md5": true,
+        "interpolates_credentials_into_select": true,
+        "escapes_sql_strings": false,
+        "binds_parameters_in_query": false,
+        "checks_request_token": false,
+        "uses_failed_attempt_counter": false,
+        "mentions_lockout_interval": false,
+        "delays_response": false
+      }
+    },
+    {
+      "path": "var/www/html/vulnerabilities/brute/source/medium.php",
+      "layer": "sha256:6cff5f35147f076e65e30cbf1197b15039b5edecb034d80ceae51fe2ff10951d",
+      "sha256": "ff14407a1a6db7dbaf0f6263b5314bada730e87defbedcc4be351f4c95c1eb63",
+      "indicators": {
+        "reads_password_from_query": true,
+        "hashes_password_with_md5": true,
+        "interpolates_credentials_into_select": true,
+        "escapes_sql_strings": true,
+        "binds_parameters_in_query": false,
+        "checks_request_token": false,
+        "uses_failed_attempt_counter": false,
+        "mentions_lockout_interval": false,
+        "delays_response": true
+      }
+    }
+  ]
+}

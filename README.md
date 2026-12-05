@@ -1,19 +1,21 @@
-# LAB 4 — запуск
+# Лабораторная № 4 — защита входа
 
-Команды выполняются в PowerShell из корня репозитория. Требуется Python 3.13+.
-Для контейнеров нужен запущенный Docker Desktop с Linux engine.
+Учебный сервис проверяет пароль с помощью scrypt и ограничивает число неверных попыток. Одноразовый токен и общий счётчик в SQLite проверяются тестами.
+
+[Отчёт и код-ревью](labs4-8/lab4/README.md) · [Запуск в Docker и проверка](labs4-8/lab4/instructions.md)
+
+## Подготовка и тесты
+
+Выполните команды PowerShell из корня репозитория.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/setup.ps1
-powershell -ExecutionPolicy Bypass -File scripts/run-labs.ps1 start
-.venv/Scripts/python.exe -m lab4.demo
-.venv/Scripts/python.exe scripts/test.py
+python -m venv labs4-8/.venv
+labs4-8/.venv/Scripts/python.exe -m pip install -r labs4-8/requirements.txt
+labs4-8/.venv/Scripts/python.exe -m unittest discover -s labs4-8/lab4 -v
 ```
 
-DVWA: http://127.0.0.1:4280. Защищённый сайт: http://127.0.0.1:4281. Учебный вход: `admin` / `password`. Стенды LAB 4, 5 и 8 запускайте по одному: они используют одинаковые порты.
-
-Остановка:
+## Запуск локального сервиса
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/run-labs.ps1 stop
+labs4-8/.venv/Scripts/python.exe labs4-8/lab4/main.py
 ```
