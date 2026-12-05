@@ -1,0 +1,7 @@
+rockyou.txt
+rockyou.txt.tar.gz
+found_password.txt
+__pycache__/
+*.pyc
+.state/
+.pytest_cache/
