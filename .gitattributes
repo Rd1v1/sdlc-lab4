@@ -1,0 +1,10 @@
+* text=auto
+*.py text eol=lf
+*.php text eol=lf
+*.ps1 text eol=lf
+*.json text eol=lf
+*.log text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.lock text eol=lf

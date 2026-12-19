@@ -1,21 +1,30 @@
-# Лабораторная № 4 — защита входа
+# ЛР 4. Защита входа
 
-Учебный сервис проверяет пароль с помощью scrypt и ограничивает число неверных попыток. Одноразовый токен и общий счётчик в SQLite проверяются тестами.
+[Отчёт и соответствие заданию](REPORT.md) · [Вопросы к защите](ANSWERS.md) · [Протокол проверок](evidence/tests.txt)
 
-[Отчёт и код-ревью](labs4-8/lab4/README.md) · [Запуск в Docker и проверка](labs4-8/lab4/instructions.md)
+Актуальный [сервис](labs4-8/lab4/main.py) ограничивает число ошибок входа и проверяет одноразовый токен. [Исходный пример PHP](labs4-8/lab4/review/dvwa-brute-cwe.php) снабжён комментариями CWE и ранним выходом. Для проверки защиты достаточно Flask и временной SQLite.
 
-## Подготовка и тесты
+## Подготовка и проверка
 
-Выполните команды PowerShell из корня репозитория.
-
-```powershell
-python -m venv labs4-8/.venv
-labs4-8/.venv/Scripts/python.exe -m pip install -r labs4-8/requirements.txt
-labs4-8/.venv/Scripts/python.exe -m unittest discover -s labs4-8/lab4 -v
-```
-
-## Запуск локального сервиса
+Команды выполняются в PowerShell 7 из корня этого репозитория. Проверено на Windows x64 с Python 3.14.5. Пакеты устанавливаются в локальную `.venv`. Версии прямых и транзитивных зависимостей зафиксированы в [requirements-win.lock](requirements-win.lock).
 
 ```powershell
-labs4-8/.venv/Scripts/python.exe labs4-8/lab4/main.py
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -B -m unittest discover -s labs4-8/lab4 -v
 ```
+
+Ожидаемый результат — пять пройденных [тестов](labs4-8/lab4/test_main.py). Они выполняются через локальный клиент Flask. Данные и время задаются тестом, поэтому ждать минуту не требуется.
+
+## Ручная проверка
+
+```powershell
+.\.venv\Scripts\python.exe labs4-8/lab4/main.py
+```
+
+Задайте учебное имя и временный пароль длиной от 12 до 256 символов. [Стартовый запрос](http://127.0.0.1:8044/login.php) без параметров вернёт JSON с `user_token`. Остановка — Ctrl+C. Рабочая база состояния создаётся в `labs4-8/lab4/.state`.
+
+**Не вводите действующий пароль.** По условиям работы вход использует GET. Даже при отключённом журнале запросов URL может попасть в историю клиента.
+
+Эта инструкция относится к контрольной проверке сданной работы. Вложенные инструкции сохранены как архив предыдущего запуска, команды подготовки окружения берите с этой страницы.
